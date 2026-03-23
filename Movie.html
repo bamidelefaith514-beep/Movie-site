@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MovieHub</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #0d0d0d;
+            color: white;
+            font-family: Arial;
+        }
+
+        header {
+            background: black;
+            padding: 15px;
+            text-align: center;
+            font-size: 24px;
+        }
+
+        .search {
+            text-align: center;
+            padding: 10px;
+        }
+
+        input {
+            width: 80%;
+            padding: 10px;
+            border-radius: 20px;
+            border: none;
+        }
+
+        .categories {
+            display: flex;
+            overflow-x: auto;
+            padding: 10px;
+            gap: 10px;
+        }
+
+        .cat-btn {
+            background: red;
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            padding: 10px;
+        }
+
+        .card {
+            background: #1a1a1a;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .card h3 {
+            padding: 5px;
+            font-size: 14px;
+        }
+
+        .download {
+            background: red;
+            text-align: center;
+            padding: 8px;
+            display: block;
+            text-decoration: none;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>🎬 MovieHub</header>
+
+<div class="search">
+    <input type="text" id="searchInput" placeholder="Search movies..." onkeyup="searchMovies()">
+</div>
+
+<div class="categories">
+    <div class="cat-btn" onclick="filterCategory('all')">All</div>
+    <div class="cat-btn" onclick="filterCategory('hollywood')">Hollywood</div>
+    <div class="cat-btn" onclick="filterCategory('kdrama')">K-Drama</div>
+    <div class="cat-btn" onclick="filterCategory('anime')">Anime</div>
+</div>
+
+<div class="container" id="movieList">
+
+    <div class="card" data-category="hollywood">
+        <img src="https://via.placeholder.com/300x400">
+        <h3>Avengers</h3>
+        <a href="#" class="download">Download</a>
+    </div>
+
+    <div class="card" data-category="kdrama">
+        <img src="https://via.placeholder.com/300x400">
+        <h3>Crash Landing</h3>
+        <a href="#" class="download">Download</a>
+    </div>
+
+    <div class="card" data-category="anime">
+        <img src="https://via.placeholder.com/300x400">
+        <h3>Naruto</h3>
+        <a href="#" class="download">Download</a>
+    </div>
+
+</div>
+
+<script>
+function searchMovies() {
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let movies = document.querySelectorAll(".card");
+
+    movies.forEach(movie => {
+        let title = movie.innerText.toLowerCase();
+        movie.style.display = title.includes(input) ? "block" : "none";
+    });
+}
+
+function filterCategory(category) {
+    let movies = document.querySelectorAll(".card");
+
+    movies.forEach(movie => {
+        if (category === "all" || movie.dataset.category === category) {
+            movie.style.display = "block";
+        } else {
+            movie.style.display = "none";
+        }
+    });
+}
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Details</title>
+    <style>
+        body {
+            background: #0d0d0d;
+            color: white;
+            font-family: Arial;
+            padding: 10px;
+        }
+
+        img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .download {
+            display: block;
+            background: red;
+            padding: 10px;
+            text-align: center;
+            margin-top: 10px;
+            color: white;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Movie Title</h1>
+
+<img src="https://via.placeholder.com/300x400">
+
+<p>This is full movie description...</p>
+
+<a href="https://yourlink.com" class="download">Download Now</a>
+
+</body>
+</html>
+<h3><a href="movie.html">Avengers</a></h3>
+<div style="padding:10px;">
+    <h2>🔥 Trending</h2>
+    <p>Avengers</p>
+    <p>Naruto</p>
+    <p>K-Drama Hits</p>
+</div>
